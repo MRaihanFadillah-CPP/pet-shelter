@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustrasi kucing hitam putih bernama Oreo">
+  <title>Oreo - kucing hitam putih</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FEF3C7"/>
+      <stop offset="1" stop-color="#FDBA74"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="672" cy="112" r="118" fill="#FFFFFF" opacity="0.22"/>
+  <circle cx="108" cy="520" r="150" fill="#FFFFFF" opacity="0.18"/>
+  <circle cx="146" cy="128" r="70" fill="#FFFFFF" opacity="0.16"/>
+
+  <g fill="#FFFFFF" opacity="0.32">
+    <ellipse cx="126" cy="158" rx="14" ry="18"/>
+    <ellipse cx="102" cy="126" rx="8" ry="11"/>
+    <ellipse cx="126" cy="120" rx="8" ry="11"/>
+    <ellipse cx="150" cy="128" rx="8" ry="11"/>
+    <ellipse cx="672" cy="438" rx="14" ry="18"/>
+    <ellipse cx="648" cy="406" rx="8" ry="11"/>
+    <ellipse cx="672" cy="400" rx="8" ry="11"/>
+    <ellipse cx="696" cy="408" rx="8" ry="11"/>
+  </g>
+
+  <ellipse cx="400" cy="562" rx="252" ry="40" fill="#FFFFFF" opacity="0.35"/>
+
+  <path d="M538 500 C660 492 704 402 642 318" fill="none" stroke="#0F172A" stroke-width="42" stroke-linecap="round"/>
+  <circle cx="642" cy="318" r="22" fill="#F8FAFC"/>
+
+  <ellipse cx="400" cy="478" rx="166" ry="120" fill="url(#fur)"/>
+  <ellipse cx="400" cy="508" rx="92" ry="68" fill="#F8FAFC"/>
+
+  <path d="M268 252 L242 110 L374 188 Z" fill="#0F172A"/>
+  <path d="M532 252 L558 110 L426 188 Z" fill="#0F172A"/>
+  <path d="M278 226 L260 150 L332 194 Z" fill="#FDA4AF"/>
+  <path d="M522 226 L540 150 L468 194 Z" fill="#FDA4AF"/>
+
+  <ellipse cx="400" cy="292" rx="168" ry="142" fill="url(#fur)"/>
+  <path d="M400 152 C444 205 458 268 428 332 C418 354 382 354 372 332 C342 268 356 205 400 152 Z" fill="#F8FAFC"/>
+
+  <ellipse cx="332" cy="286" rx="27" ry="31" fill="#BBF7D0"/>
+  <ellipse cx="468" cy="286" rx="27" ry="31" fill="#BBF7D0"/>
+  <ellipse cx="332" cy="288" rx="10" ry="20" fill="#0F172A"/>
+  <ellipse cx="468" cy="288" rx="10" ry="20" fill="#0F172A"/>
+  <circle cx="338" cy="278" r="6" fill="#FFFFFF"/>
+  <circle cx="474" cy="278" r="6" fill="#FFFFFF"/>
+
+  <circle cx="305" cy="354" r="17" fill="#FB7185" opacity="0.45"/>
+  <circle cx="495" cy="354" r="17" fill="#FB7185" opacity="0.45"/>
+
+  <path d="M389 330 L411 330 L400 345 Z" fill="#FB7185"/>
+  <path d="M400 345 C400 360 382 366 372 356" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M400 345 C400 360 418 366 428 356" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+
+  <g stroke="#E2E8F0" stroke-width="5" stroke-linecap="round" opacity="0.85">
+    <path d="M355 328 L282 312"/>
+    <path d="M355 344 L278 346"/>
+    <path d="M445 328 L518 312"/>
+    <path d="M445 344 L522 346"/>
+  </g>
+
+  <ellipse cx="330" cy="548" rx="55" ry="30" fill="#F8FAFC"/>
+  <ellipse cx="470" cy="548" rx="55" ry="30" fill="#F8FAFC"/>
+  <g stroke="#CBD5E1" stroke-width="4" stroke-linecap="round">
+    <path d="M312 540 L312 556"/>
+    <path d="M330 536 L330 558"/>
+    <path d="M348 540 L348 556"/>
+    <path d="M452 540 L452 556"/>
+    <path d="M470 536 L470 558"/>
+    <path d="M488 540 L488 556"/>
+  </g>
+</svg>
