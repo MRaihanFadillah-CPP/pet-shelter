@@ -71,15 +71,33 @@ Tidak ada proses build. Tailwind CSS dimuat langsung dari CDN sehingga proyek da
 2. **Jalankan Apache dan MySQL** melalui control panel XAMPP/Laragon.
 
 3. **Impor database**
+
+   > Penting: XAMPP dan Laragon memakai server MySQL yang berbeda (data terpisah). Impor database ke MySQL yang benar-benar dipakai.
+
+   **Jika memakai XAMPP:**
    - Buka `http://localhost/phpmyadmin`.
    - Pilih tab **Import**, lalu pilih file `database.sql`.
    - Klik **Go / Kirim**.
-   - Alternatif melalui terminal:
-     ```bash
-     mysql -u root -p < database.sql
+
+   **Jika memakai Laragon:**
+   - Buka Adminer bawaan Laragon: `http://localhost/adminer/` (System: MySQL, Server: `127.0.0.1`, Username: `root`, Password: kosong), lalu pilih database/import `database.sql`.
+   - Atau lewat HeidiSQL: jalankan `C:\laragon\bin\heidisql\heidisql.exe`, host `127.0.0.1`, user `root`, tanpa password, lalu import `database.sql`.
+   - Atau lewat terminal:
+     ```powershell
+     & "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe" -u root -e "source database.sql"
      ```
 
-   File SQL akan membuat database `db_pet_shelter`, dua tabel, satu akun admin, dan enam data hewan contoh. File SQL juga melakukan `DROP TABLE` terlebih dahulu, jadi impor ulang akan mereset data hewan dan admin.
+   **Alternatif umum melalui terminal:**
+   ```bash
+   mysql -u root -p < database.sql
+   ```
+
+   File SQL akan membuat database `db_pet_shelter`, tiga tabel (`admins`, `hewan_adopsi`, `sessions`), satu akun admin, dan enam data hewan contoh. File SQL juga melakukan `DROP TABLE` terlebih dahulu, jadi impor ulang akan mereset data hewan dan admin.
+
+   Cara mengecek database sudah masuk:
+   ```powershell
+   & "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe" -u root -e "USE db_pet_shelter; SHOW TABLES; SELECT COUNT(*) FROM hewan_adopsi;"
+   ```
 
 4. **Sesuaikan koneksi database**
    - Buka `config/koneksi.php`.
@@ -124,7 +142,7 @@ Untuk mengganti password, buat hash baru dengan perintah:
 php -r "echo password_hash('passwordbaru', PASSWORD_DEFAULT);"
 ```
 
-Lalu perbarui kolom `password_hash` pada tabel `admins` melalui phpMyAdmin, atau impor ulang data awal.
+Lalu perbarui kolom `password_hash` pada tabel `admins` melalui Adminer (`http://localhost/adminer/` untuk Laragon) atau phpMyAdmin (XAMPP), atau impor ulang data awal.
 
 ## Deploy ke Vercel
 
@@ -295,7 +313,7 @@ Database: `db_pet_shelter`
 Pastikan MySQL/MariaDB berjalan, database `db_pet_shelter` sudah diimpor, dan konfigurasi pada `config/koneksi.php` sesuai.
 
 ### Unknown database `db_pet_shelter`
-Impor ulang `database.sql` melalui phpMyAdmin. Pastikan pengguna MySQL memiliki izin membuat database.
+Impor ulang `database.sql` melalui Adminer/phpMyAdmin. Pastikan database tersebut diimpor ke server MySQL yang sedang berjalan (XAMPP dan Laragon punya data MySQL terpisah) dan pengguna MySQL memiliki izin membuat database.
 
 ### Upload foto gagal
 - Periksa `upload_max_filesize` dan `post_max_size` pada `php.ini` (minimal 2M).
