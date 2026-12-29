@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustrasi anjing cokelat bernama Bruno">
+  <title>Bruno - anjing cokelat</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DBEAFE"/>
+      <stop offset="1" stop-color="#93C5FD"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B45309"/>
+      <stop offset="1" stop-color="#78350F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="682" cy="106" r="118" fill="#FFFFFF" opacity="0.25"/>
+  <circle cx="104" cy="512" r="150" fill="#FFFFFF" opacity="0.18"/>
+  <circle cx="160" cy="130" r="66" fill="#FFFFFF" opacity="0.18"/>
+
+  <g transform="translate(134 148) rotate(-18)" fill="#FFFFFF" opacity="0.35">
+    <rect x="-34" y="-10" width="68" height="20" rx="10"/>
+    <circle cx="-34" cy="-10" r="14"/>
+    <circle cx="-34" cy="10" r="14"/>
+    <circle cx="34" cy="-10" r="14"/>
+    <circle cx="34" cy="10" r="14"/>
+  </g>
+  <g transform="translate(668 470) rotate(16)" fill="#FFFFFF" opacity="0.28">
+    <rect x="-28" y="-8" width="56" height="16" rx="8"/>
+    <circle cx="-28" cy="-8" r="12"/>
+    <circle cx="-28" cy="8" r="12"/>
+    <circle cx="28" cy="-8" r="12"/>
+    <circle cx="28" cy="8" r="12"/>
+  </g>
+
+  <ellipse cx="400" cy="562" rx="252" ry="40" fill="#FFFFFF" opacity="0.32"/>
+
+  <path d="M542 502 C674 496 706 424 666 378" fill="none" stroke="#92400E" stroke-width="38" stroke-linecap="round"/>
+
+  <ellipse cx="400" cy="480" rx="166" ry="120" fill="url(#fur)"/>
+  <ellipse cx="400" cy="512" rx="88" ry="66" fill="#FEF3C7"/>
+
+  <ellipse cx="262" cy="274" rx="56" ry="112" fill="#78350F" transform="rotate(-16 262 274)"/>
+  <ellipse cx="538" cy="274" rx="56" ry="112" fill="#78350F" transform="rotate(16 538 274)"/>
+
+  <circle cx="400" cy="278" r="148" fill="url(#fur)"/>
+
+  <ellipse cx="322" cy="226" rx="27" ry="16" fill="#78350F" opacity="0.55"/>
+  <ellipse cx="478" cy="226" rx="27" ry="16" fill="#78350F" opacity="0.55"/>
+
+  <ellipse cx="400" cy="334" rx="96" ry="68" fill="#FEF3C7"/>
+
+  <circle cx="344" cy="260" r="17" fill="#1F2937"/>
+  <circle cx="456" cy="260" r="17" fill="#1F2937"/>
+  <circle cx="349" cy="254" r="6" fill="#FFFFFF"/>
+  <circle cx="461" cy="254" r="6" fill="#FFFFFF"/>
+
+  <ellipse cx="400" cy="312" rx="31" ry="23" fill="#1F2937"/>
+  <ellipse cx="391" cy="304" rx="8" ry="5" fill="#FFFFFF" opacity="0.35"/>
+
+  <path d="M400 334 V344" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M400 344 C400 360 378 366 368 354" fill="none" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M400 344 C400 360 422 366 432 354" fill="none" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M382 354 Q400 392 418 354 Z" fill="#FB7185"/>
+  <path d="M400 360 V380" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
+
+  <rect x="320" y="402" width="160" height="28" rx="14" fill="#DC2626"/>
+  <circle cx="400" cy="440" r="16" fill="#FBBF24"/>
+  <circle cx="400" cy="440" r="6" fill="#D97706"/>
+
+  <ellipse cx="330" cy="550" rx="55" ry="30" fill="#92400E"/>
+  <ellipse cx="470" cy="550" rx="55" ry="30" fill="#92400E"/>
+  <g stroke="#78350F" stroke-width="4" stroke-linecap="round">
+    <path d="M312 542 L312 558"/>
+    <path d="M330 538 L330 560"/>
+    <path d="M348 542 L348 558"/>
+    <path d="M452 542 L452 558"/>
+    <path d="M470 538 L470 560"/>
+    <path d="M488 542 L488 558"/>
+  </g>
+</svg>

@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../config/helpers.php';
 require_once __DIR__ . '/../config/koneksi.php';
+$pdo = koneksi_pdo();
 
 ensure_session();
 

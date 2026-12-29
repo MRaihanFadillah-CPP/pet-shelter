@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/auth_check.php';
 require_once __DIR__ . '/../config/koneksi.php';
+$pdo = koneksi_pdo();
 
 $id = (int) ($_GET['id'] ?? 0);
 
@@ -302,11 +303,11 @@ require __DIR__ . '/../partials/flash.php';
                         <div class="relative aspect-[4/3] sm:aspect-[16/10]">
                             <img
                                 id="fotoPreview"
-                                src="../uploads/<?= e($fotoSekarang) ?>"
+                                src="<?= e(foto_url($fotoSekarang, '../')) ?>"
                                 alt="Foto <?= e($hewan['nama_hewan']) ?> saat ini"
                                 class="h-full w-full object-cover"
-                                data-original-src="../uploads/<?= e($fotoSekarang) ?>"
-                                data-original-name="Foto saat ini: <?= e($fotoSekarang) ?>"
+                                data-original-src="<?= e(foto_url($fotoSekarang, '../')) ?>"
+                                data-original-name="Foto saat ini: <?= e(foto_nama($fotoSekarang)) ?>"
                                 data-fallback="../uploads/placeholder.svg"
                             >
                             <div id="fotoPlaceholder" class="hidden h-full flex-col items-center justify-center px-6 py-10 text-center flex">
@@ -332,7 +333,7 @@ require __DIR__ . '/../partials/flash.php';
                             accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                             class="block w-full cursor-pointer rounded-xl border border-slate-200 bg-white text-sm text-slate-500 outline-none transition file:mr-4 file:cursor-pointer file:rounded-l-xl file:border-0 file:bg-brand-50 file:px-4 file:py-3 file:text-sm file:font-semibold file:text-brand-700 hover:file:bg-brand-100 focus:ring-4 focus:ring-brand-100"
                         >
-                        <p id="fotoFileName" class="mt-2 text-xs text-slate-400">Foto saat ini: <?= e($fotoSekarang) ?></p>
+                        <p id="fotoFileName" class="mt-2 text-xs text-slate-400">Foto saat ini: <?= e(foto_nama($fotoSekarang)) ?></p>
                         <p id="fotoClientError" class="mt-1.5 hidden text-xs font-medium text-rose-600"></p>
                         <?php if (isset($errors['foto'])): ?>
                             <p class="mt-1.5 text-xs font-medium text-rose-600"><?= e($errors['foto']) ?></p>

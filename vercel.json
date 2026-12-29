@@ -1,0 +1,23 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "outputDirectory": "public",
+    "functions": {
+        "api/*.php": {
+            "runtime": "vercel-php@0.7.4"
+        }
+    },
+    "routes": [
+        { "handle": "filesystem" },
+        { "src": "^/$", "dest": "/api/index.php" },
+        { "src": "^/index\\.php$", "dest": "/api/index.php" },
+        { "src": "^/detail\\.php$", "dest": "/api/detail.php" },
+        { "src": "^/auth/login\\.php$", "dest": "/api/login.php" },
+        { "src": "^/auth/logout\\.php$", "dest": "/api/logout.php" },
+        { "src": "^/admin/?$", "dest": "/api/admin-index.php" },
+        { "src": "^/admin/index\\.php$", "dest": "/api/admin-index.php" },
+        { "src": "^/admin/tambah\\.php$", "dest": "/api/admin-tambah.php" },
+        { "src": "^/admin/edit\\.php$", "dest": "/api/admin-edit.php" },
+        { "src": "^/admin/hapus\\.php$", "dest": "/api/admin-hapus.php" },
+        { "src": "/(.*)", "dest": "/api/notfound.php" }
+    ]
+}

@@ -17,6 +17,7 @@ SET NAMES utf8mb4;
 -- Hapus tabel lama agar impor ulang selalu bersih.
 DROP TABLE IF EXISTS `hewan_adopsi`;
 DROP TABLE IF EXISTS `admins`;
+DROP TABLE IF EXISTS `sessions`;
 
 -- ------------------------------------------------------------
 -- Tabel: admins
@@ -40,11 +41,23 @@ CREATE TABLE `hewan_adopsi` (
     `status_vaksin` ENUM('Sudah Vaksin', 'Belum Vaksin') NOT NULL,
     `status_adopsi` ENUM('Tersedia', 'Sudah Diadopsi') NOT NULL DEFAULT 'Tersedia',
     `deskripsi` TEXT NOT NULL,
-    `foto` VARCHAR(255) NOT NULL,
+    `foto` MEDIUMTEXT NOT NULL,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `idx_hewan_status_adopsi` (`status_adopsi`),
     KEY `idx_hewan_jenis` (`jenis`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+-- Tabel: sessions
+-- Dipakai saat SESSION_DRIVER=db (otomatis di Vercel/serverless).
+-- ------------------------------------------------------------
+CREATE TABLE `sessions` (
+    `id` VARCHAR(128) NOT NULL,
+    `data` MEDIUMBLOB NOT NULL,
+    `last_activity` INT UNSIGNED NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `idx_sessions_last_activity` (`last_activity`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------

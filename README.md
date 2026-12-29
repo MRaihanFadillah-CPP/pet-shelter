@@ -126,10 +126,71 @@ php -r "echo password_hash('passwordbaru', PASSWORD_DEFAULT);"
 
 Lalu perbarui kolom `password_hash` pada tabel `admins` melalui phpMyAdmin, atau impor ulang data awal.
 
+## Deploy ke Vercel
+
+Proyek ini sudah dilengkapi konfigurasi untuk berjalan di Vercel (serverless) dengan runtime komunitas `vercel-php@0.7.4` (PHP 8.3). Karena Vercel tidak menyediakan MySQL lokal dan filesystem-nya read-only, aplikasi otomatis beralih ke mode produksi serverless:
+
+- Database MySQL eksternal melalui environment variable `DB_*`.
+- Session disimpan di tabel `sessions` (driver `db`).
+- Foto yang diunggah admin disimpan sebagai data URI di kolom `foto` (driver `db`).
+- Permintaan PHP diarahkan oleh `vercel.json` ke wrapper di folder `api/`; aset gambar statis dilayani dari folder `public/uploads/`.
+
+### 1. Siapkan database MySQL cloud
+
+Gunakan MySQL eksternal yang dapat diakses dari internet, misalnya **TiDB Cloud Serverless** (free tier) atau **Aiven MySQL** (free tier).
+
+1. Buat cluster dan database `db_pet_shelter`.
+2. Impor file `database.sql` melalui SQL editor atau client MySQL (DBeaver / TablePlus / `mysql` CLI).
+3. Catat `host`, `port`, `database`, `username`, dan `password`.
+4. Pastikan koneksi TLS/SSL diizinkan bila penyedia mewajibkannya.
+
+### 2. Push ke GitHub
+
+Repo: `https://github.com/MRaihanFadillah-CPP/pet-shelter` (branch `main`).
+
+### 3. Import di Vercel
+
+1. Buka dashboard Vercel → **Add New** → **Project** → import repositori GitHub `pet-shelter`.
+2. Framework Preset: **Other** (biarkan Build Command dan Install Command kosong; konfigurasi ada di `vercel.json`).
+3. Tambahkan Environment Variables berikut (untuk Production, Preview, dan Development):
+
+| Variable | Wajib | Contoh | Keterangan |
+| --- | --- | --- | --- |
+| `DB_HOST` | Ya | `gateway01.ap-southeast-1.prod.aws.tidbcloud.com` | Host database cloud |
+| `DB_PORT` | Ya | `4000` (TiDB) / `25060` (Aiven) / `3306` | Port database |
+| `DB_NAME` | Ya | `db_pet_shelter` | Nama database |
+| `DB_USER` | Ya | `xxxxxxxx.root` | Username database |
+| `DB_PASS` | Ya | `rahasia` | Password database |
+| `DB_SSL` | Disarankan | `true` | Aktifkan koneksi TLS |
+| `DB_SSL_VERIFY` | Tidak | `false` | Verifikasi sertifikat server |
+| `DB_SSL_CA` | Tidak | `/path/ke/ca.pem` | Path sertifikat CA (opsional) |
+| `APP_DEBUG` | Tidak | `false` | Default otomatis `false` di Vercel |
+| `SESSION_DRIVER` | Otomatis | `db` | Terisi otomatis di Vercel |
+| `UPLOAD_STORAGE` | Otomatis | `db` | Terisi otomatis di Vercel |
+
+4. Klik **Deploy**.
+
+### 4. Tes setelah deploy
+
+- Halaman publik: `https://<project>.vercel.app/`
+- Login admin: `https://<project>.vercel.app/auth/login.php` (`admin` / `admin123`)
+- Dashboard: `https://<project>.vercel.app/admin/index.php`
+- Pastikan tambah/edit/hapus data, upload foto, dan login/logout berjalan.
+
+### Catatan Vercel
+
+- `vercel-php` adalah runtime komunitas (bukan runtime resmi Vercel) dan repo aslinya sudah diarsipkan. Untuk tugas/demo, runtime ini masih dapat digunakan.
+- Batas ukuran upload foto tetap 2 MB (setelah base64 sekitar 2,7 MB, masih di bawah batas body Vercel).
+- Untuk pengembangan lokal (XAMPP/Laragon), tidak ada perubahan perilaku: session memakai file dan foto disimpan di folder `uploads/`.
+- Jika ingin hosting PHP klasik tanpa serverless, cukup gunakan file proyek ini di hosting PHP + MySQL seperti biasa (tanpa `api/` dan `vercel.json`).
+
 ## Struktur Proyek
 
 ```text
 pet-shelter/
+├── api/                          # Wrapper serverless untuk Vercel
+├── public/uploads/               # Aset gambar statis untuk Vercel
+├── vercel.json                   # Konfigurasi routing & runtime Vercel
 ├── admin/
 │   ├── auth_check.php       # Middleware pengecekan session admin
 │   ├── edit.php             # Form dan proses edit data hewan
@@ -144,7 +205,8 @@ pet-shelter/
 │   └── logout.php           # Destroy session dan redirect
 ├── config/
 │   ├── helpers.php          # Helper umum, validasi, upload, CSRF
-│   └── koneksi.php          # Koneksi PDO ke database
+│   ├── koneksi.php          # Koneksi PDO ke database (mendukung env)
+│   └── session_handler.php  # Session handler database untuk Vercel
 ├── partials/
 │   ├── flash.php            # Komponen pesan flash
 │   ├── public_footer.php    # Footer halaman publik
@@ -188,8 +250,16 @@ Database: `db_pet_shelter`
 | status_vaksin | ENUM('Sudah Vaksin','Belum Vaksin') | Wajib |
 | status_adopsi | ENUM('Tersedia','Sudah Diadopsi') | Default "Tersedia" |
 | deskripsi | TEXT | Wajib |
-| foto | VARCHAR(255) | Nama file di folder uploads |
+| foto | MEDIUMTEXT | Nama file di folder uploads atau data URI (mode Vercel) |
 | created_at | TIMESTAMP | Default waktu saat ini |
+
+### Tabel `sessions`
+
+| Kolom | Tipe | Keterangan |
+| --- | --- | --- |
+| id | VARCHAR(128) | Primary key (session ID) |
+| data | MEDIUMBLOB | Data session terserialisasi |
+| last_activity | INT UNSIGNED | Unix timestamp aktivitas terakhir |
 
 ## Alur Penggunaan Admin
 

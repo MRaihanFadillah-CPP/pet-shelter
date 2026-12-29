@@ -32,7 +32,13 @@ if (!defined('APP_ADDRESS')) {
     define('APP_ADDRESS', 'Jl. Cinta Kasih No. 12, Bandung, Jawa Barat');
 }
 if (!defined('APP_DEBUG')) {
-    define('APP_DEBUG', true);
+    $debugEnv = getenv('APP_DEBUG');
+
+    if ($debugEnv === false || $debugEnv === '') {
+        $debugEnv = getenv('VERCEL') ? '0' : '1';
+    }
+
+    define('APP_DEBUG', filter_var($debugEnv, FILTER_VALIDATE_BOOLEAN));
 }
 if (!defined('UPLOAD_DIR')) {
     define('UPLOAD_DIR', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads');
@@ -61,20 +67,88 @@ function e($value): string
 }
 
 /**
+ * URL foto hewan. Mendukung nama file di folder uploads maupun data URI
+ * (penyimpanan database untuk deployment serverless seperti Vercel).
+ */
+function foto_url(?string $foto, string $prefix = ''): string
+{
+    $foto = trim((string) $foto);
+
+    if ($foto === '') {
+        return $prefix . 'uploads/placeholder.svg';
+    }
+
+    if (strpos($foto, 'data:') === 0 || preg_match('~^https?://~i', $foto) === 1) {
+        return $foto;
+    }
+
+    return $prefix . 'uploads/' . rawurlencode(basename($foto));
+}
+
+/**
+ * Label singkat foto untuk ditampilkan di form admin.
+ */
+function foto_nama(?string $foto): string
+{
+    $foto = trim((string) $foto);
+
+    if ($foto === '') {
+        return '-';
+    }
+
+    if (strpos($foto, 'data:') === 0) {
+        return 'Foto tersimpan di database';
+    }
+
+    return basename($foto);
+}
+
+/**
+ * Driver penyimpanan foto: "file" (folder uploads) atau "db" (data URI).
+ * Di Vercel otomatis memakai database karena filesystem bersifat read-only.
+ */
+function upload_storage_driver(): string
+{
+    $driver = getenv('UPLOAD_STORAGE');
+
+    if ($driver === false || $driver === '') {
+        $driver = getenv('VERCEL') ? 'db' : 'file';
+    }
+
+    return $driver === 'db' ? 'db' : 'file';
+}
+
+/**
  * Mulai session dengan konfigurasi cookie yang lebih aman.
  */
 function ensure_session(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
+        $driver = getenv('SESSION_DRIVER');
+
+        if ($driver === false || $driver === '') {
+            $driver = getenv('VERCEL') ? 'db' : 'file';
+        }
+
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string) $_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
+            || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443);
+
         ini_set('session.use_strict_mode', '1');
         session_set_cookie_params([
             'lifetime' => 0,
             'path' => '/',
             'domain' => '',
-            'secure' => false,
+            'secure' => $isHttps,
             'httponly' => true,
             'samesite' => 'Lax',
         ]);
+
+        if ($driver === 'db') {
+            require_once __DIR__ . '/session_handler.php';
+            session_set_save_handler(new DbSessionHandler(session_pdo()), true);
+        }
+
         session_start();
     }
 }
@@ -292,6 +366,17 @@ function upload_gambar(array $file, ?string &$error = null): ?string
         return null;
     }
 
+    if (upload_storage_driver() === 'db') {
+        $isi = file_get_contents((string) $file['tmp_name']);
+
+        if ($isi === false) {
+            $error = 'Foto gagal dibaca. Silakan pilih ulang file.';
+            return null;
+        }
+
+        return 'data:' . $mime . ';base64,' . base64_encode($isi);
+    }
+
     $mimeToExt = [
         'image/jpeg' => 'jpg',
         'image/png' => 'png',
@@ -321,6 +406,10 @@ function upload_gambar(array $file, ?string &$error = null): ?string
 function hapus_file_upload(?string $filename): void
 {
     if ($filename === null || $filename === '') {
+        return;
+    }
+
+    if (strpos($filename, 'data:') === 0 || preg_match('~^https?://~i', $filename) === 1) {
         return;
     }
 

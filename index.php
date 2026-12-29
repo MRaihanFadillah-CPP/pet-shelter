@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/config/helpers.php';
 require_once __DIR__ . '/config/koneksi.php';
+$pdo = koneksi_pdo();
 
 $search = trim((string) ($_GET['q'] ?? ''));
 $jenis = trim((string) ($_GET['jenis'] ?? ''));
@@ -293,7 +294,7 @@ require __DIR__ . '/partials/public_header.php';
                 >
                     <div class="relative aspect-[4/3] overflow-hidden bg-sand-100">
                         <img
-                            src="uploads/<?= e($hewan['foto']) ?>"
+                            src="<?= e(foto_url($hewan['foto'])) ?>"
                             alt="Foto <?= e($hewan['nama_hewan']) ?>"
                             class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                             loading="lazy"

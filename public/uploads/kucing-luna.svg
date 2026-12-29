@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustrasi kucing abu-abu bernama Luna">
+  <title>Luna - kucing abu-abu</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E0E7FF"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#94A3B8"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="662" cy="108" r="58" fill="#FEF3C7" opacity="0.95"/>
+  <circle cx="642" cy="92" r="12" fill="#FDE68A" opacity="0.8"/>
+  <circle cx="684" cy="126" r="8" fill="#FDE68A" opacity="0.8"/>
+  <circle cx="652" cy="138" r="6" fill="#FDE68A" opacity="0.8"/>
+  <circle cx="126" cy="482" r="150" fill="#FFFFFF" opacity="0.12"/>
+  <circle cx="168" cy="132" r="60" fill="#FFFFFF" opacity="0.18"/>
+
+  <g fill="#FFFFFF" opacity="0.75">
+    <path d="M120 214 L126 232 L144 238 L126 244 L120 262 L114 244 L96 238 L114 232 Z"/>
+    <path d="M690 250 L694 262 L706 266 L694 270 L690 282 L686 270 L674 266 L686 262 Z"/>
+    <path d="M244 86 L247 95 L256 98 L247 101 L244 110 L241 101 L232 98 L241 95 Z"/>
+    <circle cx="590" cy="64" r="4"/>
+    <circle cx="320" cy="128" r="3"/>
+  </g>
+
+  <ellipse cx="400" cy="562" rx="250" ry="40" fill="#FFFFFF" opacity="0.18"/>
+
+  <path d="M540 498 C670 486 704 386 628 322" fill="none" stroke="#475569" stroke-width="42" stroke-linecap="round"/>
+  <circle cx="628" cy="322" r="21" fill="#E2E8F0"/>
+
+  <ellipse cx="400" cy="478" rx="166" ry="120" fill="url(#fur)"/>
+  <ellipse cx="400" cy="508" rx="92" ry="68" fill="#F1F5F9"/>
+
+  <path d="M268 252 L242 110 L374 188 Z" fill="#475569"/>
+  <path d="M532 252 L558 110 L426 188 Z" fill="#475569"/>
+  <path d="M278 226 L260 150 L332 194 Z" fill="#FDA4AF"/>
+  <path d="M522 226 L540 150 L468 194 Z" fill="#FDA4AF"/>
+
+  <ellipse cx="400" cy="292" rx="168" ry="142" fill="url(#fur)"/>
+  <path d="M400 164 L432 226 L400 258 L368 226 Z" fill="#E2E8F0" opacity="0.85"/>
+  <ellipse cx="400" cy="346" rx="86" ry="54" fill="#E2E8F0"/>
+
+  <ellipse cx="332" cy="286" rx="27" ry="31" fill="#FDE047"/>
+  <ellipse cx="468" cy="286" rx="27" ry="31" fill="#FDE047"/>
+  <ellipse cx="332" cy="288" rx="10" ry="20" fill="#1E293B"/>
+  <ellipse cx="468" cy="288" rx="10" ry="20" fill="#1E293B"/>
+  <circle cx="338" cy="278" r="6" fill="#FFFFFF"/>
+  <circle cx="474" cy="278" r="6" fill="#FFFFFF"/>
+
+  <circle cx="304" cy="348" r="16" fill="#FB7185" opacity="0.4"/>
+  <circle cx="496" cy="348" r="16" fill="#FB7185" opacity="0.4"/>
+
+  <path d="M389 326 L411 326 L400 341 Z" fill="#FB7185"/>
+  <path d="M400 341 C400 356 382 362 372 352" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <path d="M400 341 C400 356 418 362 428 352" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+
+  <g stroke="#334155" stroke-width="5" stroke-linecap="round" opacity="0.65">
+    <path d="M358 326 L286 310"/>
+    <path d="M358 342 L282 344"/>
+    <path d="M442 326 L514 310"/>
+    <path d="M442 342 L518 344"/>
+  </g>
+
+  <ellipse cx="330" cy="548" rx="55" ry="30" fill="#F1F5F9"/>
+  <ellipse cx="470" cy="548" rx="55" ry="30" fill="#F1F5F9"/>
+  <g stroke="#CBD5E1" stroke-width="4" stroke-linecap="round">
+    <path d="M312 540 L312 556"/>
+    <path d="M330 536 L330 558"/>
+    <path d="M348 540 L348 556"/>
+    <path d="M452 540 L452 556"/>
+    <path d="M470 536 L470 558"/>
+    <path d="M488 540 L488 556"/>
+  </g>
+</svg>

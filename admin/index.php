@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/auth_check.php';
 require_once __DIR__ . '/../config/koneksi.php';
+$pdo = koneksi_pdo();
 
 $summary = $pdo->query(
     "SELECT COUNT(*) AS total,
@@ -189,7 +190,7 @@ require __DIR__ . '/../partials/flash.php';
                                 <div class="flex items-center gap-3">
                                     <div class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200">
                                         <img
-                                            src="../uploads/<?= e($hewan['foto']) ?>"
+                                            src="<?= e(foto_url($hewan['foto'], '../')) ?>"
                                             alt="Foto <?= e($hewan['nama_hewan']) ?>"
                                             class="h-full w-full object-cover"
                                             loading="lazy"

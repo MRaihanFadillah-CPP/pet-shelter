@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/auth_check.php';
 require_once __DIR__ . '/../config/koneksi.php';
+$pdo = koneksi_pdo();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     set_flash('error', 'Aksi hapus harus dilakukan melalui tombol hapus di dashboard.');

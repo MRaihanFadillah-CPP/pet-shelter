@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/config/helpers.php';
 require_once __DIR__ . '/config/koneksi.php';
+$pdo = koneksi_pdo();
 
 $id = (int) ($_GET['id'] ?? 0);
 $hewan = null;
@@ -96,7 +97,7 @@ require __DIR__ . '/partials/public_header.php';
         <div class="lg:col-span-7">
             <div class="relative overflow-hidden rounded-[2rem] bg-sand-100 shadow-soft ring-1 ring-slate-200">
                 <img
-                    src="uploads/<?= e($hewan['foto']) ?>"
+                    src="<?= e(foto_url($hewan['foto'])) ?>"
                     alt="Foto <?= e($hewan['nama_hewan']) ?>"
                     class="h-[22rem] w-full object-cover sm:h-[30rem]"
                     data-fallback="uploads/placeholder.svg"
@@ -243,7 +244,7 @@ require __DIR__ . '/partials/public_header.php';
                     >
                         <div class="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-sand-100">
                             <img
-                                src="uploads/<?= e($lain['foto']) ?>"
+                                src="<?= e(foto_url($lain['foto'])) ?>"
                                 alt="Foto <?= e($lain['nama_hewan']) ?>"
                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                                 loading="lazy"
